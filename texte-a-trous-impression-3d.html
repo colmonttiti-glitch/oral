@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Texte à trous : oral impression 3D</title>
+<meta name="claude:search" content="Texte à trous pour apprendre un oral à deux voix sur l’impression 3D. On tape les mots clés dans les trous et on touche un mot libre pour changer la formulation. Fond clair, vert et ocre, aussi en mode sombre.">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f7f2;--ink:#17261b;--head:#1e4d2b;--key:#a85a1e;--keybg:#f6e3cf;--no:#a8321f;--nobg:#fbe3de;--free:#dcebd6;--line:#c3d1bd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101a13;--ink:#e8efe4;--head:#a9d1a0;--key:#f0a866;--keybg:#43301d;--no:#ff9b89;--nobg:#4a211b;--free:#24412b;--line:#35503b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101a13;--ink:#e8efe4;--head:#a9d1a0;--key:#f0a866;--keybg:#43301d;--no:#ff9b89;--nobg:#4a211b;--free:#24412b;--line:#35503b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.15rem/2.1 "Atkinson Hyperlegible",Verdana,sans-serif}
+main{max-width:40rem;margin:auto;padding:1.25rem}
+h1{color:var(--head);line-height:1.2;margin:.2rem 0 .8rem;font-size:1.7rem}
+h2{color:var(--head);font-size:1.2rem;margin:2.2rem 0 .4rem;border-bottom:6px double var(--line)}
+p{margin:0 0 1rem}
+button{font:inherit;color:inherit;cursor:pointer}
+.bar button{font-size:1rem;background:none;border:2px solid var(--line);border-radius:.4rem;padding:0 .8rem;margin:0 .3rem .5rem 0}
+.bar button[aria-pressed="true"]{background:var(--head);border-color:var(--head);color:var(--bg)}
+.f{border:0;padding:0 .3rem;border-radius:.3rem;line-height:1.6}
+.k{font:inherit;font-weight:700;line-height:1.4;color:var(--ink);background:var(--keybg);border:0;border-bottom:3px solid var(--key);border-radius:.3rem;box-sizing:border-box;max-width:100%;text-align:center;padding:.1rem .3rem}
+.k::placeholder{color:var(--key);opacity:.8}
+.k.ok{background:var(--free);border-color:var(--head)}
+.k.no{background:var(--nobg);border-color:var(--no);border-bottom-style:dashed}
+.k.shown{color:var(--key);border-bottom-style:dotted}
+.f{background:var(--free);border-bottom:2px dashed var(--head)}
+input:focus,button:focus-visible{outline:3px solid var(--key)}
+</style>
+</head>
+<body>
+<main>
+<h1>L’oral impression 3D, à trous</h1>
+<p><strong>Trou orange</strong> : écris le mot à savoir par cœur. Les accents et les majuscules ne comptent pas.<br><span class="f">Mot vert</span> : libre. Tu peux le dire autrement. Touche-le pour voir une autre façon.</p>
+<div class="bar">
+<button id="bt" aria-pressed="true">Thibault</button><button id="ba" aria-pressed="false">Armel</button><br>
+<button id="check">Vérifier</button><button id="show">Tout montrer</button><button id="hint" aria-pressed="false">Première lettre</button><button id="clear">Tout effacer</button>
+</div>
+<p id="score" aria-live="polite"></p>
+<div id="text"></div>
+</main>
+<script>
+const T={
+t:`## Diapo 1 : Titre
+[[Bonjour à tous|Bonjour|Bonjour à toutes et à tous]]. Nous sommes Thibault et Armel. [[Aujourd’hui, nous allons vous parler|On va vous parler|Nous vous présentons un exposé]] d’{{impression 3D}}. [[Une question nous guide|Notre question de départ]] : peut-on fabriquer {{mieux}} avec {{moins}} ?
+## Diapo 2 : Introduction et plan
+[[Et si|Imaginez que]], pour fabriquer une pièce, on arrêtait d’{{enlever}} de la matière, pour seulement en {{ajouter}} ?
+[[D’habitude|En général]], en {{usinage}}, on part d’un {{bloc}}. On le perce, on le fraise, on le tourne. La matière enlevée devient des {{copeaux}}.
+La fabrication {{additive}} [[fait l’inverse|procède à l’opposé]]. Elle construit la pièce {{couche par couche}}. On l’appelle aussi impression 3D.
+[[Au départ|Au début]], elle servait surtout à faire des {{prototypes}}. [[Aujourd’hui|Désormais]], elle produit aussi des pièces qui servent vraiment.
+On entend souvent qu’elle est écologique. [[Notre problématique est donc la suivante|On s’est donc demandé ceci]] : l’impression 3D est-elle une manière plus {{écologique}} de fabriquer ?
+[[Pour répondre|Pour y répondre]], nous verrons d’abord son {{principe}}. Ensuite ses {{atouts}}, puis ses {{limites}}. Enfin, nous verrons des {{solutions}}.
+[[Armel, à toi pour le principe|Je laisse Armel expliquer le principe]].
+## Diapo 4 : Les sept familles
+Derrière le mot « impression 3D », [[il n’y a pas une seule technique|on trouve plusieurs techniques]]. La norme {{ISO/ASTM 52900}} en distingue {{sept}}.
+Un : l’{{extrusion}} de matière. Un fil de plastique fondu sort d’une {{buse}}.
+Deux : la {{photopolymérisation}} en cuve. Une résine liquide durcit sous la {{lumière}}.
+Trois : la fusion sur lit de {{poudre}}. Une source d’énergie, par exemple un {{laser}}, fond la poudre.
+Quatre : la {{projection de matière}}. Des gouttes sont déposées, comme avec une imprimante à jet d’encre.
+Cinq : la projection de {{liant}}. [[Une sorte de colle|Un genre de colle]] assemble les grains de poudre.
+Six : le dépôt sous {{énergie concentrée}}. La matière est fondue au moment où on la dépose.
+Sept : la {{stratification}} de couches. Des feuilles sont découpées et assemblées.
+[[À retenir|En résumé]] : on change de technique, mais on garde la même règle. On {{ajoute}}, couche après couche.
+[[Armel va maintenant vous montrer ce que cela apporte|Armel va vous présenter les atouts]].
+## Diapo 6 : Les limites
+L’impression 3D [[n’est pourtant pas sans risques|a pourtant des risques]]. D’abord pour la {{santé}}.
+Quand une imprimante à fil fond le plastique, elle rejette des {{particules}} dans l’air. On ne les voit pas. Beaucoup sont très {{fines}}, et peuvent être respirées profondément.
+[[Une étude publiée en 2024|Des chercheurs, en 2024,]] a comparé deux plastiques courants. L’{{ABS}} est un plastique issu du {{pétrole}}. Le {{PLA}} est fabriqué à partir de ressources {{végétales}}.
+[[Dans cette étude|D’après leurs mesures]], la masse de particules dans l’air était d’environ {{3,13}} microgrammes par mètre cube pour l’ABS, contre {{1,43}} pour le PLA. C’est à peu près {{deux fois}} plus.
+[[On pourrait croire que|On peut penser que]] le PLA règle le problème. Ce n’est pas le cas. Ses particules sont plus {{petites}}.
+Les chercheurs ont aussi exposé des cellules {{pulmonaires}} en laboratoire. Les deux plastiques les ont affectées. [[Attention|Il faut être prudent]] : c’est une étude {{pilote}}, faite sur des cellules, pas sur des personnes.
+[[Enfin, il y a la sécurité|Il reste la sécurité]]. En métal, on travaille avec des poudres très fines. Certaines peuvent s’{{enflammer}} ou {{exploser}}.
+[[Donc|Ainsi,]] une machine qui paraît propre demande de vraies précautions. [[Armel va vous présenter les solutions|Je laisse Armel parler des solutions]].
+## Diapo 8 : Conclusion
+[[Alors|Pour conclure]], l’impression 3D est-elle plus écologique ? [[Notre réponse est|Nous répondons]] : oui, mais sous {{conditions}}.
+Il faut une pièce bien {{conçue}}, qui profite vraiment de l’ajout de matière. Il faut un {{matériau}} bien choisi. Il faut {{capter}} l’air pollué. Et il faut gérer les {{déchets}}.
+Imprimer une pièce, c’est {{facile}}. L’imprimer {{utilement}}, c’est le vrai travail d’{{ingénieur}}.
+[[Merci de nous avoir écoutés|Merci pour votre attention]]. [[Avez-vous des questions|Nous sommes prêts pour vos questions]] ?`,
+a:`## Diapo 3 : Le principe
+Pour imprimer une pièce, il faut d’abord un {{modèle numérique}}. On le dessine avec un logiciel de {{CAO}}, c’est-à-dire de conception assistée par ordinateur. On peut aussi {{scanner}} un objet qui existe déjà.
+Ce modèle est [[ensuite|après cela]] envoyé à la machine. Avant d’imprimer, un logiciel le découpe en fines {{tranches}}.
+La machine construit alors la pièce, une tranche après l’autre. [[Selon le procédé|Ça dépend du procédé]] : elle {{dépose}} la matière ou elle la {{solidifie}}.
+[[À la fin|Pour finir]], on obtient la pièce physique. Il reste souvent une étape de {{finition}}, par exemple pour retirer les {{supports}}.
+On peut travailler avec des {{plastiques}}, des {{métaux}} ou des {{céramiques}}.
+[[L’idée à retenir|Ce qu’il faut garder en tête]] : la pièce n’est pas {{taillée}} dans un bloc, elle est {{construite}}. [[Thibault va vous montrer qu’il existe plusieurs façons de le faire|Thibault va présenter les différentes familles]].
+## Diapo 5 : Les atouts
+Premier atout : la {{matière}}. En usinage, une partie du bloc part en copeaux. En impression 3D, on fabrique au plus près de la {{forme finale}}. On limite donc les {{pertes}}.
+[[Attention, cela ne veut pas dire|Ce n’est pas pour autant]] zéro déchet. Il peut y avoir des supports à retirer, et des impressions {{ratées}}.
+Deuxième atout : la {{forme}}. On peut créer des pièces {{allégées}}, avec des structures en {{treillis}}. Un treillis, c’est un réseau de petites barres avec du vide entre elles. La pièce garde de la matière surtout là où elle est {{utile}}.
+Certaines de ces formes seraient très difficiles à usiner.
+Troisième atout : la {{souplesse}}. On peut modifier le fichier, puis relancer une impression. On peut aussi conserver un {{stock numérique}} : au lieu de stocker des pièces, on stocke leurs {{fichiers}}.
+Quatrième point : la {{qualité}}. Une thèse soutenue en {{2019}} a étudié l’acier inoxydable {{316L}}, fabriqué en faisant fondre de la poudre avec un laser. Avec des réglages adaptés, les propriétés mécaniques obtenues sont comparables à celles d’un acier {{forgé}}. [[Ce résultat vaut pour|Cela concerne]] les conditions de cette étude.
+L’impression 3D ne sert donc pas qu’aux {{maquettes}}. [[Mais elle a aussi des limites, que Thibault va vous présenter|Thibault va maintenant parler des limites]].
+## Diapo 7 : Les solutions
+[[Comment réduire ces risques|Que peut-on faire]] ? Il y a d’abord le choix du matériau. L’{{INRS}}, l’institut français de prévention des risques au travail, conseille de privilégier des plastiques moins {{émissifs}}, comme le {{PLA}} ou le {{PETG}}.
+Moins émissif ne veut pas dire sans émission. [[Il faut donc aussi protéger l’air|L’air doit donc être protégé]].
+[[La meilleure méthode est de|Le mieux est de]] capter les polluants à la {{source}}, avant qu’ils se répandent dans la pièce, puis de les {{filtrer}}. Quand c’est possible, on travaille en circuit {{fermé}}. On {{ventile}} aussi le local.
+Pour les poudres métalliques, il faut en plus des équipements de protection : des {{gants}} et un appareil de protection {{respiratoire}}.
+[[Ensuite, il y a la question des déchets|Passons aux déchets]]. Beaucoup de {{résines}} utilisées en impression 3D sont difficiles à recycler.
+Des chercheurs du {{CNRS}} ont proposé une piste en {{2022}}. En ajoutant environ {{2 %}} d’un {{additif}} à une résine du commerce, ils la rendent {{recyclable}} et {{dégradable}}.
+C’est un résultat de recherche. [[Nous ne savons pas s’il est aujourd’hui utilisé|On ignore s’il sert déjà]] dans l’industrie.
+Il existe donc des solutions, mais il faut les {{appliquer}}. [[Thibault va conclure|Je laisse Thibault conclure]].`};
+const box=document.getElementById("text"),score=document.getElementById("score");
+const $=id=>document.getElementById(id);
+let cur="t",hint=false,fields=[];
+const ALT={"sept":["7"],"deux fois":["2 fois"],"2 %":["2","deux pour cent"],"ISO/ASTM 52900":["ISO ASTM 52900"]};
+const norm=v=>v.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’]/g,"'").replace(/,/g,".").replace(/-/g," ").replace(/\s*%/g,"%").replace(/\s+/g," ").trim();
+const good=o=>[o.w,...(ALT[o.w]||[])].some(x=>norm(x)===norm(o.i.value));
+const save=(o,v)=>{try{v?localStorage.setItem(o.key,v):localStorage.removeItem(o.key)}catch(e){}};
+const count=()=>{score.textContent=fields.filter(o=>o.i.className==="k ok").length+" / "+fields.length+" justes"};
+const state=(o,c)=>{o.i.className=c?"k "+c:"k"};
+const mark=o=>{state(o,good(o)?"ok":o.i.value.trim()?"no":"");count()};
+const hints=()=>fields.forEach(o=>{o.i.placeholder=hint?o.w[0]+"…":""});
+function render(){
+box.textContent="";fields=[];
+T[cur].split("\n").forEach(line=>{
+if(line.startsWith("## ")){const h=document.createElement("h2");h.textContent=line.slice(3);box.append(h);return}
+const p=document.createElement("p");
+line.split(/(\{\{.*?\}\}|\[\[.*?\]\])/).forEach(s=>{
+if(s.startsWith("{{")){
+const n=fields.length,i=document.createElement("input"),o={i,w:s.slice(2,-2),key:"i3d:"+cur+":"+n};
+i.type="text";i.className="k";i.autocomplete="off";i.spellcheck=false;i.setAttribute("autocapitalize","off");i.setAttribute("autocorrect","off");i.setAttribute("enterkeyhint","next");
+i.style.width=Math.max(5,o.w.length+3)+"ch";i.setAttribute("aria-label","Trou "+(n+1));
+try{i.value=localStorage.getItem(o.key)||""}catch(e){}
+i.oninput=()=>{state(o,"");save(o,i.value);count()};
+i.onchange=()=>mark(o);
+i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();mark(o);if(fields[n+1])fields[n+1].i.focus();else i.blur()}};
+fields.push(o);p.append(i)}
+else if(s.startsWith("[[")){const alt=s.slice(2,-2).split("|");let k=0;const b=document.createElement("button");b.type="button";b.className="f";b.textContent=alt[0];b.onclick=()=>{k=(k+1)%alt.length;b.textContent=alt[k]};p.append(b)}
+else p.append(s)});
+box.append(p)});
+fields.forEach(o=>{if(o.i.value)state(o,good(o)?"ok":"no")});
+hints();count()}
+const pick=v=>{cur=v;$("bt").setAttribute("aria-pressed",v=="t");$("ba").setAttribute("aria-pressed",v=="a");render()};
+$("bt").onclick=()=>pick("t");
+$("ba").onclick=()=>pick("a");
+$("check").onclick=()=>fields.forEach(mark);
+$("show").onclick=()=>{fields.forEach(o=>{if(good(o))state(o,"ok");else{o.i.value=o.w;state(o,"shown");save(o,"")}});count()};
+$("hint").onclick=()=>{hint=!hint;$("hint").setAttribute("aria-pressed",hint);hints()};
+$("clear").onclick=()=>{fields.forEach(o=>{o.i.value="";state(o,"");save(o,"")});count()};
+render();
+</script>
+</body>
+</html>

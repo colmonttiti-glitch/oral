@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Éolienne : texte à trous</title>
+<meta name="claude:search" content="Texte à trous interactif en français pour apprendre un oral sur le cycle de vie d’une éolienne. On tape les mots clés dans les trous, puis on vérifie partie par partie. Trois parties : fabrication, utilisation, conclusion.">
+<style>
+:root{color-scheme:light;--bg:#eef4f6;--card:#fff;--ink:#14303d;--soft:#4d6773;--line:#b9cdd6;--blue:#0b6e8f;--ok:#17733f;--okbg:#e2f4e8;--no:#a8321f;--nobg:#fce9e5;--free:#e3eef3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1d24;--card:#172a33;--ink:#e6f1f5;--soft:#a3bcc7;--line:#38525e;--blue:#62c1e0;--ok:#72d69a;--okbg:#153d28;--no:#ff9b89;--nobg:#4a211b;--free:#213b47}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1d24;--card:#172a33;--ink:#e6f1f5;--soft:#a3bcc7;--line:#38525e;--blue:#62c1e0;--ok:#72d69a;--okbg:#153d28;--no:#ff9b89;--nobg:#4a211b;--free:#213b47}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.125rem/2.3 Verdana,Tahoma,sans-serif}
+main{max-width:44rem;margin:0 auto;padding:1.25rem 1rem 3rem}
+h1{font-size:1.6rem;line-height:1.3}
+h2{font-size:1.25rem;line-height:1.4;color:var(--blue);margin:0 0 .5rem}
+section{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:1.25rem;margin:1.25rem 0}
+.free{background:var(--free);border-radius:4px;padding:.1em .25em;font-style:italic;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+input{font:inherit;line-height:1.4;color:var(--ink);background:var(--card);border:0;border-bottom:3px solid var(--blue);text-align:center;max-width:100%;padding:.15rem .3rem;margin:0 .15rem}
+input:focus{outline:3px solid var(--blue);outline-offset:1px}
+input.ok{background:var(--okbg);border-color:var(--ok)}
+input.no{background:var(--nobg);border-color:var(--no);border-bottom-style:dashed}
+input.shown{background:var(--free);border-bottom-style:dotted}
+.bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+button{font:inherit;line-height:1.4;padding:.6rem 1rem;border-radius:8px;border:2px solid var(--blue);background:var(--card);color:var(--blue);cursor:pointer}
+button.main{background:var(--blue);color:var(--card)}
+.score{font-weight:bold;margin:.5rem 0 0;min-height:1.5em}
+</style>
+</head>
+<body>
+<main>
+<h1>Cycle de vie d’une éolienne</h1>
+<p><strong>La règle :</strong> dans un trou, tu écris le mot clé exact. Un <span class="free">passage surligné</span> contient des mots libres, que tu peux dire à ta façon. Les accents et les majuscules ne comptent pas.</p>
+<div id="app"></div>
+</main>
+<script>
+const parts=[
+["Fabrication (≈ 1 min 40)",`[On commence par] la fabrication, avec le technicien {méthodes} industrialisation. [Pour le comprendre, il faut voir qu’]il est au milieu : d’un côté le {bureau d’études}, qui dessine l’éolienne, de l’autre l’{atelier}, qui doit la fabriquer. [Lui, il fait le lien.] Il traduit les {plans} en {gammes} de fabrication, [c’est-à-dire] la liste précise des {opérations} : dans quel ordre, avec quelles {machines}, quels {outillages}, et en combien de {temps}.
+
+[Prenons l’exemple de] la {pale}. Elle est en {composite}, de la {fibre de verre} associée à de la {résine}, et elle est souvent fabriquée par {infusion sous vide} : on place les fibres dans un grand {moule}, puis on aspire la résine à l’intérieur. [Ce moule est très grand et très cher.] Le technicien méthodes cherche donc à réduire le {temps} pendant lequel il est occupé, et à éviter les {défauts}, [parce qu’une pale ratée coûte très cher].
+
+[Pour le mât, la logique est différente.] Il est en général composé de {3 à 5|3-5|trois à cinq} gros {tronçons} d’{acier}, assemblés ensuite sur le {site}. Dès la fabrication, il faut donc penser à la {taille} et au {poids} de chaque tronçon, [car ils devront être] {transportés}. [Quant à] la {nacelle}, c’est un assemblage de nombreux composants : il faut organiser leur {montage} [pour que rien ne bloque la production].
+
+[En résumé,] son objectif est de fabriquer au meilleur {coût}, dans les {délais}, avec la {qualité} demandée. [Et c’est un métier directement lié à] notre BUT GMP : la fiche {H1404|H 1404} fait partie de celles associées à notre diplôme.`],
+["Utilisation (≈ 40 s)",`[Je présente maintenant rapidement] la phase d’{utilisation}, [qui devait l’être par notre camarade qui n’a pas pu être là aujourd’hui]. C’est la plus {longue} du cycle, plus de {vingt|20} ans. Le technicien de {maintenance} éolien garde l’éolienne en état de marche : il fait des {contrôles} réguliers pour éviter les {pannes}, et il {répare} quand il y en a une. Il travaille en {hauteur}, selon la {météo}, et suit des formations {sécurité} poussées, notamment en {secourisme}. [On y accède par exemple avec] un BTS {maintenance des systèmes}, option {systèmes éoliens}.`],
+["Conclusion (≈ 55 s)",`[Pour conclure,] une éolienne produit une énergie {propre}, mais pour mesurer vraiment son {impact}, il faut regarder tout son {cycle de vie}, du {berceau} au {tombeau}, de la fabrication jusqu’au {recyclage}. À chaque phase, [il y a des métiers différents, et ils ne travaillent pas chacun dans leur coin]. Une décision prise en {méthodes} se retrouve plus tard dans le {transport}, dans la {maintenance}, et même dans le {démantèlement}, {vingt-cinq|25} ans après. [Ce qu’on retient, c’est que] la {communication} entre les métiers est aussi importante que la {technique}. [C’est d’ailleurs ce qu’on apprend en] BUT GMP : on est {généralistes}, on suit un produit de la {conception} à la {fin de vie}, et on apprend à travailler avec tous ces métiers. [Merci de votre attention, on est prêts pour vos questions.]`]];
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g,"'").replace(/-/g," ").replace(/\s+/g," ").trim();
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+parts.forEach(([title,text],p)=>{
+  const s=el("section"),inputs=[],score=el("p","score");score.setAttribute("aria-live","polite");
+  s.append(el("h2","",title));
+  text.split("\n\n").forEach(par=>{
+    const q=el("p");
+    par.split(/(\{[^}]*\}|\[[^\]]*\])/).forEach(t=>{
+      if(t[0]==="{"){
+        const a=t.slice(1,-1).split("|"),i=el("input"),key="eol:"+p+":"+inputs.length;
+        i.style.width=Math.max(5,a[0].length+2)+"ch";i.autocomplete="off";i.spellcheck=false;i.setAttribute("autocapitalize","off");
+        i.setAttribute("aria-label","Trou "+(inputs.length+1)+", "+title);
+        try{i.value=localStorage.getItem(key)||""}catch(e){}
+        i.oninput=()=>{i.className="";try{localStorage.setItem(key,i.value)}catch(e){}};
+        i.onkeydown=e=>{if(e.key==="Enter"){const n=inputs[inputs.findIndex(x=>x.i===i)+1];if(n)n.i.focus()}};
+        inputs.push({i,a,key});q.append(i);
+      }else if(t[0]==="[")q.append(el("span","free",t.slice(1,-1)));
+      else q.append(t);
+    });
+    s.append(q);
+  });
+  const bar=el("div","bar"),btn=(x,f,c)=>{const b=el("button",c,x);b.type="button";b.onclick=f;bar.append(b)};
+  const good=o=>o.a.some(v=>norm(v)===norm(o.i.value));
+  btn("Vérifier",()=>{let n=0;inputs.forEach(o=>{const g=good(o);if(g)n++;o.i.className=g?"ok":o.i.value.trim()?"no":""});score.textContent=n+" bons sur "+inputs.length},"main");
+  btn("Voir les réponses",()=>{inputs.forEach(o=>{if(good(o))o.i.className="ok";else{o.i.value=o.a[0];o.i.className="shown"}});score.textContent="Réponses affichées. Lis-les à voix haute, puis recommence."});
+  btn("Recommencer",()=>{inputs.forEach(o=>{o.i.value="";o.i.className="";try{localStorage.removeItem(o.key)}catch(e){}});score.textContent="";inputs[0].i.focus()});
+  s.append(bar,score);document.getElementById("app").append(s);
+});
+</script>
+</body>
+</html>
