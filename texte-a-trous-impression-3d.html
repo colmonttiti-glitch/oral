@@ -70,7 +70,10 @@ Quand une imprimante à fil fond le plastique, elle rejette des {{particules}} d
 [[Dans cette étude|D’après leurs mesures]], la masse de particules dans l’air était d’environ {{3,13}} microgrammes par mètre cube pour l’ABS, contre {{1,43}} pour le PLA. C’est à peu près {{deux fois}} plus.
 [[On pourrait croire que|On peut penser que]] le PLA règle le problème. Ce n’est pas le cas. Ses particules sont plus {{petites}}.
 Les chercheurs ont aussi exposé des cellules {{pulmonaires}} en laboratoire. Les deux plastiques les ont affectées. [[Attention|Il faut être prudent]] : c’est une étude {{pilote}}, faite sur des cellules, pas sur des personnes.
-[[Enfin, il y a la sécurité|Il reste la sécurité]]. En métal, on travaille avec des poudres très fines. Certaines peuvent s’{{enflammer}} ou {{exploser}}.
+[[Ensuite, il y a la sécurité|Il reste la sécurité]]. En métal, on travaille avec des poudres très fines. Certaines peuvent s’{{enflammer}} ou {{exploser}}.
+[[Enfin, il y a les déchets|Reste la question des déchets]]. Ils viennent surtout des {{supports}}, qu’on retire puis qu’on jette, et du {{démarrage}}. Certaines machines {{purgent}} un peu de plastique avant d’imprimer, pour que la buse contienne du plastique {{neuf}}. Les imprimantes {{multicolores}} en purgent aussi à chaque changement de couleur.
+[[D’après des fabricants cités dans une étude de 2026|Selon une étude de 2026]], entre {{10}} et {{40 %}} du plastique utilisé est jeté, impressions ratées comprises.
+Des {{pistes}} existent : broyer ces déchets, les {{refondre}} et en refaire une {{bobine}}. Mais c’est encore peu {{abouti}}. [[Des universités testent cette méthode|Ce sont surtout des universités qui l’essaient]], et des machines de bureau commencent à apparaître, souvent à l’état de {{prototype}}. Il faut {{trier}} les plastiques, les nettoyer, et obtenir un fil de diamètre {{régulier}}. [[En attendant|Pour l’instant]], ces déchets ne peuvent pas aller dans le bac de {{tri}}.
 [[Donc|Ainsi,]] une machine qui paraît propre demande de vraies précautions. [[Armel va vous présenter les solutions|Je laisse Armel parler des solutions]].
 ## Diapo 8 : Conclusion
 [[Alors|Pour conclure]], l’impression 3D est-elle plus écologique ? [[Notre réponse est|Nous répondons]] : oui, mais sous {{conditions}}.
@@ -104,7 +107,7 @@ Il existe donc des solutions, mais il faut les {{appliquer}}. [[Thibault va conc
 const box=document.getElementById("text"),score=document.getElementById("score");
 const $=id=>document.getElementById(id);
 let cur="t",hint=false,fields=[];
-const ALT={"sept":["7"],"deux fois":["2 fois"],"2 %":["2","deux pour cent"],"ISO/ASTM 52900":["ISO ASTM 52900"]};
+const ALT={"sept":["7"],"deux fois":["2 fois"],"2 %":["2","deux pour cent"],"40 %":["40","quarante pour cent"],"ISO/ASTM 52900":["ISO ASTM 52900"]};
 const norm=v=>v.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’]/g,"'").replace(/,/g,".").replace(/-/g," ").replace(/\s*%/g,"%").replace(/\s+/g," ").trim();
 const good=o=>[o.w,...(ALT[o.w]||[])].some(x=>norm(x)===norm(o.i.value));
 const save=(o,v)=>{try{v?localStorage.setItem(o.key,v):localStorage.removeItem(o.key)}catch(e){}};
