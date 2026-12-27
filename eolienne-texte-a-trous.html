@@ -36,7 +36,7 @@ button.main{background:var(--blue);color:var(--card)}
 </main>
 <script>
 const parts=[
-["Introduction (≈ 1 min)",`[Bonjour à tous. Aujourd’hui, nous allons vous présenter] le {cycle de vie} d’une {éolienne}. [Avant de commencer, une définition :] le cycle de vie, ce sont toutes les {phases} de l’existence d’un produit, de sa {naissance} à sa {disparition}. On dit aussi « du {berceau} au {tombeau} ».
+["Introduction (≈ 1 min)",`[Bonjour à tous.] Tous les produits ont une {vie}, de l’{idée} jusqu’à la {fin}. C’est le {cycle de vie} : toutes les {phases} de l’existence d’un produit, de sa {naissance} à sa {disparition}. On dit aussi « du {berceau} au {tombeau} ». [Aujourd’hui, nous allons prendre l’exemple] d’une {éolienne}.
 
 Tout commence par la {conception}, au {bureau d’études}, qui dessine l’éolienne. [Ensuite, nous avons suivi quatre phases :] la {fabrication}, la {distribution}, l’{utilisation} et la {valorisation} en fin de vie. [Pour chaque phase, nous avons choisi un métier.] L’idée est de montrer que ces métiers sont différents, mais qu’ils {dépendent} les uns des autres. Une éolienne vit environ {20 à 25|20-25} ans, et les choix faits au début ont des {conséquences} jusqu’à la fin. [On commence par la fabrication.]`],
 ["Fabrication (≈ 1 min 40)",`[On commence par] la fabrication, avec le technicien {méthodes} industrialisation. [Pour le comprendre, il faut voir qu’]il est au milieu : d’un côté le {bureau d’études}, qui dessine l’éolienne, de l’autre l’{atelier}, qui doit la fabriquer. [Lui, il fait le lien.] Il traduit les {plans} en {gammes} de fabrication, [c’est-à-dire] la liste précise des {opérations} : dans quel ordre, avec quelles {machines}, quels {outillages}, et en combien de {temps}.
@@ -68,7 +68,7 @@ parts.forEach(([title,text],p)=>{
     par.split(/(\{[^}]*\}|\[[^\]]*\])/).forEach(t=>{
       if(t[0]==="{"){
         const a=t.slice(1,-1).split("|"),i=el("input"),key="eol:"+p+":"+inputs.length;
-        i.style.width=Math.max(5,a[0].length+2)+"ch";i.autocomplete="off";i.spellcheck=false;i.setAttribute("autocapitalize","off");
+        i.style.width=Math.max(5,a[0].length+2)+"ch";i.autocomplete="off";i.spellcheck=true;i.lang="fr";i.setAttribute("autocapitalize","off");
         i.setAttribute("aria-label","Trou "+(inputs.length+1)+", "+title);
         try{i.value=localStorage.getItem(key)||""}catch(e){}
         i.oninput=()=>{i.className="";try{localStorage.setItem(key,i.value)}catch(e){}};
