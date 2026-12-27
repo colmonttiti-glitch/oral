@@ -69,7 +69,7 @@ Quand une imprimante à fil fond le plastique, elle rejette des {{particules}} d
 Le choix du plastique change-t-il le risque ? [[Une étude de 2024 a|Des chercheurs, en 2024, ont]] comparé deux plastiques courants : l’{{ABS}}, issu du {{pétrole}}, et le {{PLA}}, d’origine {{végétale}}. L’ABS libère environ {{3,13}} microgrammes de particules par mètre cube, contre {{1,43}} pour le PLA : l’ABS en libère donc environ {{deux fois}} plus que le PLA. Choisir le PLA réduit la quantité, mais ne supprime pas le risque : ses particules sont plus {{petites}}.
 En laboratoire, les particules des deux plastiques ont affecté des cellules {{pulmonaires}}. [[Attention|Il faut être prudent]] : c’est une étude {{pilote}}, faite sur des cellules, pas sur des personnes.
 [[Ensuite, il y a la sécurité|Il reste la sécurité]]. En métal, certaines poudres très fines peuvent s’{{enflammer}} ou {{exploser}}.
-[[Enfin, il y a les déchets|Reste la question des déchets]]. Ils viennent surtout des {{supports}}, qu’on retire puis qu’on jette, et du {{démarrage}} : certaines machines {{purgent}} un peu de plastique avant d’imprimer, pour avoir une buse neuve. Les imprimantes {{multicolores}} en purgent aussi à chaque changement de couleur. Selon un article de 2026, qui reprend des estimations de fabricants, {{10}} à {{40 %}} du PLA utilisé finit en chutes, comme les supports.
+[[Enfin, il y a les déchets|Reste la question des déchets]]. Prenons l’imprimante à fil, courante à l’école. Ses déchets viennent surtout des {{supports}}, qu’on retire puis qu’on jette, et du {{démarrage}} : certaines machines {{purgent}} un peu de plastique avant d’imprimer, pour avoir une buse neuve. Les imprimantes {{multicolores}} en purgent aussi à chaque changement de couleur. Selon des fabricants cités en 2026, {{10}} à {{40 %}} du PLA utilisé finit en chutes.
 [[Donc|Ainsi,]] une machine qui paraît propre demande de vraies {{précautions}}, et elle produit des déchets. [[Armel va vous présenter les solutions|Je laisse Armel parler des solutions]].
 ## Diapo 8 : Conclusion
 [[Alors|Pour conclure]], l’impression 3D est-elle plus écologique ? [[Notre réponse est|Nous répondons]] : oui, mais sous {{conditions}}.
@@ -112,7 +112,7 @@ const p=document.createElement("p");
 line.split(/(\{\{.*?\}\}|\[\[.*?\]\])/).forEach(s=>{
 if(s.startsWith("{{")){
 const n=fields.length,i=document.createElement("input"),o={i,w:s.slice(2,-2),key:"i3d:"+cur+":"+n};
-i.type="text";i.className="k";i.autocomplete="off";i.spellcheck=false;i.setAttribute("autocapitalize","off");i.setAttribute("autocorrect","off");i.setAttribute("enterkeyhint","next");
+i.type="text";i.className="k";i.autocomplete="off";i.spellcheck=true;i.lang="fr";i.setAttribute("autocapitalize","off");i.setAttribute("autocorrect","off");i.setAttribute("enterkeyhint","next");
 i.style.width=Math.max(5,o.w.length+3)+"ch";i.setAttribute("aria-label","Trou "+(n+1));
 try{i.value=localStorage.getItem(o.key)||""}catch(e){}
 i.oninput=()=>{state(o,"");save(o,i.value);count()};
